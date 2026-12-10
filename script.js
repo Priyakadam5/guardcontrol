@@ -265,7 +265,7 @@
     }
 
     /* ---------- Mobile: sections pin at their bottom so the next one slides over ---------- */
-    var pinned = ["#shop", "#reviews", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
+    var pinned = ["#arrival", "#shop", "#reviews", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
     if (pinned.length) {
         var pinMq = window.matchMedia("(max-width: 820px)");
         var pinAll = function () {
@@ -280,6 +280,38 @@
         if (window.ResizeObserver) {
             var pinRo = new ResizeObserver(pinAll);
             pinned.forEach(function (sec) { pinRo.observe(sec); });
+        }
+    }
+
+    /* ---------- New arrival: plays (muted, looping) while in view; tap for sound ---------- */
+    var avVideo = $("#arrivalVideo");
+    if (avVideo) {
+        var avPlay = $("#arrivalPlay");
+        var avSound = $("#arrivalSound");
+        var avReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var avStart = function () {
+            if (!avVideo.getAttribute("src")) avVideo.src = avVideo.dataset.src;
+            var p = avVideo.play();
+            if (p && p.then) {
+                p.then(function () { avPlay.hidden = true; avSound.hidden = false; })
+                 .catch(function () { avPlay.hidden = false; }); // autoplay blocked: show a play button
+            }
+        };
+        avPlay.addEventListener("click", avStart);
+        avSound.addEventListener("click", function () {
+            avVideo.muted = !avVideo.muted;
+            avSound.textContent = avVideo.muted ? "SOUND OFF" : "SOUND ON";
+            avSound.setAttribute("aria-label", avVideo.muted ? "Turn sound on" : "Turn sound off");
+        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { if (!avReduce) avStart(); else avPlay.hidden = false; }
+                    else avVideo.pause();
+                });
+            }, { threshold: 0.4 }).observe(avVideo);
+        } else {
+            avPlay.hidden = false;
         }
     }
 
