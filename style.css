@@ -317,8 +317,8 @@ h3 { font-size: 26px; }
 .stage-count span { color: var(--accent); }
 
 .step {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 150vh;
+    min-height: 150vh; min-height: 150svh;
     display: flex; flex-direction: column; justify-content: center;
     opacity: .25;
     transform: translateY(20px);
@@ -648,12 +648,14 @@ h3 { font-size: 26px; }
     .hero .story-stage { pointer-events: none; }
     /* every section after the hero: hard edge. Each one pins once its bottom is reached (top set by script.js)
        and the next section slides up over it */
-    .shop, .custom, .about { position: sticky; }
-    .shop { z-index: 1; }
-    .custom { z-index: 2; }
-    .about { z-index: 3; background: var(--bg); }
-    .contact { position: relative; z-index: 4; }
-    .custom, .about, .contact { box-shadow: 0 -18px 40px rgba(0,0,0,.55); }
+    .arrival, .shop, .reviews, .custom, .about { position: sticky; }
+    .arrival { z-index: 1; }
+    .shop { z-index: 2; }
+    .reviews { z-index: 3; }
+    .custom { z-index: 4; }
+    .about { z-index: 5; background: var(--bg); }
+    .contact { position: relative; z-index: 6; }
+    .shop, .reviews, .custom, .about, .contact { box-shadow: 0 -18px 40px rgba(0,0,0,.55); }
     .hero .story { background: transparent; position: relative; z-index: 3; }
     .stage-count { display: none; }
     /* the hero film is the backdrop; chapters roll over it */
@@ -690,7 +692,7 @@ h3 { font-size: 26px; }
     .stage-count { left: 20px; top: calc(var(--nav-h) + 14px); bottom: auto; z-index: 2; }
 
     /* chapters stay pinned at the bottom and cross-fade in place as you scroll */
-    .story-steps { position: relative; z-index: 2; padding: 0 20px; height: 400vh; height: 400svh; }
+    .story-steps { position: relative; z-index: 2; padding: 0 20px; height: 600vh; height: 600svh; }
     .step {
         position: sticky; top: 0;
         height: 100vh; height: 100svh;
@@ -735,7 +737,7 @@ h3 { font-size: 26px; }
 ========================= */
 .film {
     position: relative;
-    height: 320vh;
+    height: 480vh;
     background: #000;
 }
 
@@ -766,4 +768,117 @@ h3 { font-size: 26px; }
 @media (prefers-reduced-motion: reduce) {
     .film { height: auto; }
     .film-pin { position: static; height: 60vh; }
+}
+
+/* =========================
+   REVIEWS (scrollable customer videos)
+========================= */
+.reviews { background: var(--bg); border-top: 1px solid var(--line); }
+.reviews-wrap { position: relative; }
+.reviews-track {
+    display: flex; gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px max(20px, calc((100vw - 1180px) / 2)) 28px;
+    scroll-padding-inline: max(20px, calc((100vw - 1180px) / 2));
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+}
+.reviews-track::-webkit-scrollbar { height: 6px; }
+.reviews-track::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+.review-card {
+    position: relative; flex: 0 0 auto;
+    width: clamp(230px, 24vw, 300px);
+    aspect-ratio: 9 / 16;
+    border-radius: 18px; overflow: hidden;
+    background: #000; border: 1px solid var(--line);
+    scroll-snap-align: start;
+}
+.review-card video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.rv-play {
+    position: absolute; inset: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(7,9,12,0) 55%, rgba(7,9,12,.7) 100%);
+    border: 0; cursor: pointer; transition: opacity .25s;
+}
+.rv-play span {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(25,191,255,.92);
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    position: relative; transition: transform .2s;
+}
+.rv-play span::after {
+    content: ""; position: absolute; left: 25px; top: 19px;
+    border-left: 20px solid #06141c; border-top: 13px solid transparent; border-bottom: 13px solid transparent;
+}
+.rv-play:hover span { transform: scale(1.08); }
+.review-card.playing .rv-play { opacity: 0; pointer-events: none; }
+.rv-tag {
+    position: absolute; left: 14px; bottom: 14px; pointer-events: none;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,.6); transition: opacity .25s;
+}
+.review-card.playing .rv-tag { opacity: 0; }
+.rv-arrow {
+    display: none;
+    position: absolute; top: 50%; transform: translateY(-60%); z-index: 3;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(7,9,12,.85); color: #fff;
+    font-size: 28px; line-height: 1; cursor: pointer; backdrop-filter: blur(6px);
+}
+.rv-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.rv-prev { left: 16px; }
+.rv-next { right: 16px; }
+@media (hover: hover) and (min-width: 821px) { .rv-arrow { display: block; } }
+
+/* =========================
+   NEW ARRIVAL
+========================= */
+.arrival { background: linear-gradient(180deg, var(--bg), #0b0f14); }
+.arrival-grid {
+    display: grid; grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(28px, 5vw, 70px); align-items: center;
+}
+.arrival-copy h2 { margin-bottom: 18px; }
+.arrival-copy p:not(.eyebrow) { color: var(--muted); font-size: 18px; max-width: 420px; margin-bottom: 28px; }
+.arrival-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.arrival-media {
+    position: relative; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line); background: #000;
+    aspect-ratio: 1280 / 712;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+}
+.arrival-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arrival-media .rv-play { background: rgba(7,9,12,.25); }
+.arrival-media .rv-play[hidden], .arrival-sound[hidden] { display: none; }
+.arrival-sound {
+    position: absolute; right: 14px; bottom: 14px;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(7,9,12,.6); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer; backdrop-filter: blur(6px);
+}
+@media (max-width: 820px) {
+    .arrival-grid { grid-template-columns: 1fr; }
+    .arrival-copy p:not(.eyebrow) { font-size: 16px; }
+}
+
+/* New arrival feature card in the Collection */
+.product-feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; }
+.product-feature .product-image { aspect-ratio: 1280 / 712; }
+.product-feature .product-image video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.product-feature .product-info { justify-content: center; padding: clamp(24px, 4vw, 48px); }
+.product-feature h3 { font-size: clamp(28px, 3.4vw, 40px); }
+.product-feature .product-info p:not(.product-category) { flex: 0 0 auto; font-size: 16px; }
+.product-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.product-actions .button { margin-top: 0; }
+@media (max-width: 820px) {
+    .product-feature { grid-template-columns: 1fr; }
+}
+
+
+/* Desktop: the new arrival gets a full screen and stays pinned for about two screens of scrolling */
+@media (min-width: 821px) {
+    .arrival { height: 300vh; padding: 0; }
+    .arrival-grid { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; }
 }

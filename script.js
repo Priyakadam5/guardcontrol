@@ -265,7 +265,7 @@
     }
 
     /* ---------- Mobile: sections pin at their bottom so the next one slides over ---------- */
-    var pinned = ["#shop", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
+    var pinned = ["#arrival", "#shop", "#reviews", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
     if (pinned.length) {
         var pinMq = window.matchMedia("(max-width: 820px)");
         var pinAll = function () {
@@ -281,6 +281,96 @@
             var pinRo = new ResizeObserver(pinAll);
             pinned.forEach(function (sec) { pinRo.observe(sec); });
         }
+    }
+
+    /* ---------- New arrival: plays (muted, looping) while in view; tap for sound ---------- */
+    var avVideo = $("#arrivalVideo");
+    if (avVideo) {
+        var avPlay = $("#arrivalPlay");
+        var avSound = $("#arrivalSound");
+        var avReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var avStart = function () {
+            if (!avVideo.getAttribute("src")) avVideo.src = avVideo.dataset.src;
+            var p = avVideo.play();
+            if (p && p.then) {
+                p.then(function () { avPlay.hidden = true; avSound.hidden = false; })
+                 .catch(function () { avPlay.hidden = false; }); // autoplay blocked: show a play button
+            }
+        };
+        avPlay.addEventListener("click", avStart);
+        avSound.addEventListener("click", function () {
+            avVideo.muted = !avVideo.muted;
+            avSound.textContent = avVideo.muted ? "SOUND OFF" : "SOUND ON";
+            avSound.setAttribute("aria-label", avVideo.muted ? "Turn sound on" : "Turn sound off");
+        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { if (!avReduce) avStart(); else avPlay.hidden = false; }
+                    else avVideo.pause();
+                });
+            }, { threshold: 0.4 }).observe(avVideo);
+        } else {
+            avPlay.hidden = false;
+        }
+    }
+
+    /* ---------- Other in-page videos: play (muted, looping) while in view ---------- */
+    $$("video[data-inview]").forEach(function (v) {
+        var go = function () {
+            if (!v.getAttribute("src")) v.src = v.dataset.src;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { /* blocked: poster stays; tap to try again */ });
+        };
+        v.addEventListener("click", function () { if (v.paused) go(); else v.pause(); });
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+            }, { threshold: 0.4 }).observe(v);
+        }
+    });
+
+    /* ---------- Reviews: tap-to-play videos in a scrollable row ---------- */
+    var rvTrack = $("#reviewsTrack");
+    if (rvTrack) {
+        var rvCards = $$(".review-card", rvTrack);
+        var rvPauseAll = function (except) {
+            rvCards.forEach(function (c) {
+                var v = $("video", c);
+                if (v !== except && !v.paused) v.pause();
+            });
+        };
+        rvCards.forEach(function (card) {
+            var v = $("video", card);
+            var playBtn = $(".rv-play", card);
+            var start = function () {
+                if (!v.getAttribute("src")) { v.src = v.dataset.src; }
+                rvPauseAll(v);
+                v.controls = true;
+                var p = v.play();
+                if (p && p.catch) p.catch(function () { /* blocked: the native controls let the viewer start it */ });
+            };
+            playBtn.addEventListener("click", start);
+            v.addEventListener("play", function () { card.classList.add("playing"); });
+            v.addEventListener("pause", function () { if (!v.seeking) card.classList.remove("playing"); });
+            v.addEventListener("ended", function () { card.classList.remove("playing"); v.controls = false; });
+        });
+        // pause a review when it scrolls out of view
+        if ("IntersectionObserver" in window) {
+            var rvIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    var v = $("video", e.target);
+                    if (!e.isIntersecting && !v.paused) v.pause();
+                });
+            }, { threshold: 0.25 });
+            rvCards.forEach(function (c) { rvIo.observe(c); });
+        }
+        $$("[data-rv]").forEach(function (b) {
+            b.addEventListener("click", function () {
+                var step = rvCards[0].getBoundingClientRect().width + 18;
+                rvTrack.scrollBy({ left: step * Number(b.dataset.rv), behavior: "smooth" });
+            });
+        });
     }
 
     /* ---------- Customise modal ---------- */
