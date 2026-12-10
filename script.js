@@ -265,7 +265,7 @@
     }
 
     /* ---------- Mobile: sections pin at their bottom so the next one slides over ---------- */
-    var pinned = ["#shop", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
+    var pinned = ["#shop", "#reviews", "#custom", "#about"].map(function (q) { return $(q); }).filter(Boolean);
     if (pinned.length) {
         var pinMq = window.matchMedia("(max-width: 820px)");
         var pinAll = function () {
@@ -281,6 +281,49 @@
             var pinRo = new ResizeObserver(pinAll);
             pinned.forEach(function (sec) { pinRo.observe(sec); });
         }
+    }
+
+    /* ---------- Reviews: tap-to-play videos in a scrollable row ---------- */
+    var rvTrack = $("#reviewsTrack");
+    if (rvTrack) {
+        var rvCards = $$(".review-card", rvTrack);
+        var rvPauseAll = function (except) {
+            rvCards.forEach(function (c) {
+                var v = $("video", c);
+                if (v !== except && !v.paused) v.pause();
+            });
+        };
+        rvCards.forEach(function (card) {
+            var v = $("video", card);
+            var playBtn = $(".rv-play", card);
+            var start = function () {
+                if (!v.getAttribute("src")) { v.src = v.dataset.src; }
+                rvPauseAll(v);
+                v.controls = true;
+                var p = v.play();
+                if (p && p.catch) p.catch(function () { /* blocked: the native controls let the viewer start it */ });
+            };
+            playBtn.addEventListener("click", start);
+            v.addEventListener("play", function () { card.classList.add("playing"); });
+            v.addEventListener("pause", function () { if (!v.seeking) card.classList.remove("playing"); });
+            v.addEventListener("ended", function () { card.classList.remove("playing"); v.controls = false; });
+        });
+        // pause a review when it scrolls out of view
+        if ("IntersectionObserver" in window) {
+            var rvIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    var v = $("video", e.target);
+                    if (!e.isIntersecting && !v.paused) v.pause();
+                });
+            }, { threshold: 0.25 });
+            rvCards.forEach(function (c) { rvIo.observe(c); });
+        }
+        $$("[data-rv]").forEach(function (b) {
+            b.addEventListener("click", function () {
+                var step = rvCards[0].getBoundingClientRect().width + 18;
+                rvTrack.scrollBy({ left: step * Number(b.dataset.rv), behavior: "smooth" });
+            });
+        });
     }
 
     /* ---------- Customise modal ---------- */

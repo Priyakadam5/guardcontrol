@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261019">
+    <link rel="stylesheet" href="style.css?v=20261020">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H18JW1KY8"></script>
@@ -54,6 +54,7 @@
             <nav id="siteNav" class="site-nav">
                 <a href="#story">Story</a>
                 <a href="#shop">Shop</a>
+                <a href="#reviews">Reviews</a>
                 <a href="#custom">Custom</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
@@ -207,6 +208,45 @@
                     </article>
 
                 </div>
+            </div>
+        </section>
+
+
+        <!-- ============ REVIEWS ============ -->
+        <section id="reviews" class="section reviews">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">CUSTOMER REVIEWS</p>
+                    <h2>REAL FIGHTERS.<br>REAL GEAR.</h2>
+                    <p>Hear it straight from the people training in Guard Control. Tap a video to play.</p>
+                </div>
+            </div>
+
+            <div class="reviews-wrap">
+                <button type="button" class="rv-arrow rv-prev" aria-label="Previous review" data-rv="-1">&lsaquo;</button>
+                <div class="reviews-track" id="reviewsTrack" tabindex="0" aria-label="Customer review videos">
+                    <article class="review-card">
+                        <video playsinline preload="none" poster="assets/reviews/review-1.jpg" data-src="assets/reviews/review-1.mp4" aria-label="Customer review 1"></video>
+                        <button type="button" class="rv-play" aria-label="Play review 1"><span></span></button>
+                        <span class="rv-tag">REVIEW 01 &bull; 1:11</span>
+                    </article>
+                    <article class="review-card">
+                        <video playsinline preload="none" poster="assets/reviews/review-2.jpg" data-src="assets/reviews/review-2.mp4" aria-label="Customer review 2"></video>
+                        <button type="button" class="rv-play" aria-label="Play review 2"><span></span></button>
+                        <span class="rv-tag">REVIEW 02 &bull; 0:53</span>
+                    </article>
+                    <article class="review-card">
+                        <video playsinline preload="none" poster="assets/reviews/review-3.jpg" data-src="assets/reviews/review-3.mp4" aria-label="Customer review 3"></video>
+                        <button type="button" class="rv-play" aria-label="Play review 3"><span></span></button>
+                        <span class="rv-tag">REVIEW 03 &bull; 0:47</span>
+                    </article>
+                    <article class="review-card">
+                        <video playsinline preload="none" poster="assets/reviews/review-4.jpg" data-src="assets/reviews/review-4.mp4" aria-label="Customer review 4"></video>
+                        <button type="button" class="rv-play" aria-label="Play review 4"><span></span></button>
+                        <span class="rv-tag">REVIEW 04 &bull; 0:13</span>
+                    </article>
+                </div>
+                <button type="button" class="rv-arrow rv-next" aria-label="Next review" data-rv="1">&rsaquo;</button>
             </div>
         </section>
 
@@ -377,6 +417,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261019"></script>
+    <script src="script.js?v=20261020"></script>
 </body>
 </html>
