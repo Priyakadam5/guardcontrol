@@ -317,8 +317,8 @@ h3 { font-size: 26px; }
 .stage-count span { color: var(--accent); }
 
 .step {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 150vh;
+    min-height: 150vh; min-height: 150svh;
     display: flex; flex-direction: column; justify-content: center;
     opacity: .25;
     transform: translateY(20px);
@@ -692,7 +692,7 @@ h3 { font-size: 26px; }
     .stage-count { left: 20px; top: calc(var(--nav-h) + 14px); bottom: auto; z-index: 2; }
 
     /* chapters stay pinned at the bottom and cross-fade in place as you scroll */
-    .story-steps { position: relative; z-index: 2; padding: 0 20px; height: 400vh; height: 400svh; }
+    .story-steps { position: relative; z-index: 2; padding: 0 20px; height: 600vh; height: 600svh; }
     .step {
         position: sticky; top: 0;
         height: 100vh; height: 100svh;
@@ -737,7 +737,7 @@ h3 { font-size: 26px; }
 ========================= */
 .film {
     position: relative;
-    height: 320vh;
+    height: 480vh;
     background: #000;
 }
 
@@ -874,4 +874,11 @@ h3 { font-size: 26px; }
 .product-actions .button { margin-top: 0; }
 @media (max-width: 820px) {
     .product-feature { grid-template-columns: 1fr; }
+}
+
+
+/* Desktop: the new arrival gets a full screen and stays pinned for about two screens of scrolling */
+@media (min-width: 821px) {
+    .arrival { height: 300vh; padding: 0; }
+    .arrival-grid { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; }
 }
