@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261021">
+    <link rel="stylesheet" href="style.css?v=20261022">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H18JW1KY8"></script>
@@ -99,6 +99,29 @@
         </section>
 
 
+        <!-- ============ NEW ARRIVAL ============ -->
+        <section id="arrival" class="section arrival">
+            <div class="container arrival-grid">
+                <div class="arrival-copy reveal">
+                    <p class="eyebrow">NEW ARRIVAL</p>
+                    <h2>JUST<br>LANDED.</h2>
+                    <p>Our newest rash guard, fully sublimated in black, red and gold. To order, DM us on Instagram or message us on WhatsApp.</p>
+                    <div class="arrival-buttons">
+                        <a class="button button-primary" href="https://ig.me/m/guardcontrol" target="_blank" rel="noopener">DM on Instagram</a>
+                        <a class="button button-outline" href="https://wa.me/918073108199" target="_blank" rel="noopener">WhatsApp us</a>
+                    </div>
+                </div>
+                <div class="arrival-media reveal">
+                    <video id="arrivalVideo" muted loop playsinline preload="none"
+                           poster="assets/arrival/new-arrival.jpg" data-src="assets/arrival/new-arrival.mp4"
+                           aria-label="New arrival rash guard"></video>
+                    <button type="button" class="rv-play" id="arrivalPlay" aria-label="Play new arrival video" hidden><span></span></button>
+                    <button type="button" class="arrival-sound" id="arrivalSound" aria-label="Turn sound on" hidden>SOUND OFF</button>
+                </div>
+            </div>
+        </section>
+
+
         <!-- ============ FILM (scroll-scrubbed video) ============ -->
         <section id="film" class="film" aria-label="Guard Control film">
             <div class="film-pin">
@@ -150,29 +173,6 @@
         </section>
 
 
-        <!-- ============ NEW ARRIVAL ============ -->
-        <section id="arrival" class="section arrival">
-            <div class="container arrival-grid">
-                <div class="arrival-copy reveal">
-                    <p class="eyebrow">NEW ARRIVAL</p>
-                    <h2>JUST<br>LANDED.</h2>
-                    <p>Our newest rash guard, fully sublimated in black, red and gold. To order, DM us on Instagram or message us on WhatsApp.</p>
-                    <div class="arrival-buttons">
-                        <a class="button button-primary" href="https://ig.me/m/guardcontrol" target="_blank" rel="noopener">DM on Instagram</a>
-                        <a class="button button-outline" href="https://wa.me/918073108199" target="_blank" rel="noopener">WhatsApp us</a>
-                    </div>
-                </div>
-                <div class="arrival-media reveal">
-                    <video id="arrivalVideo" muted loop playsinline preload="none"
-                           poster="assets/arrival/new-arrival.jpg" data-src="assets/arrival/new-arrival.mp4"
-                           aria-label="New arrival rash guard"></video>
-                    <button type="button" class="rv-play" id="arrivalPlay" aria-label="Play new arrival video" hidden><span></span></button>
-                    <button type="button" class="arrival-sound" id="arrivalSound" aria-label="Turn sound on" hidden>SOUND OFF</button>
-                </div>
-            </div>
-        </section>
-
-
         <!-- ============ SHOP ============ -->
         <section id="shop" class="section shop">
             <div class="container">
@@ -184,6 +184,24 @@
                 </div>
 
                 <div class="products">
+
+                    <article class="product-card product-feature reveal">
+                        <div class="product-image">
+                            <video muted loop playsinline preload="none" data-inview
+                                   poster="assets/arrival/new-arrival.jpg" data-src="assets/arrival/new-arrival.mp4"
+                                   aria-label="New arrival rash guard"></video>
+                            <span class="badge">NEW ARRIVAL</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">RASH GUARD &bull; BJJ &bull; MMA</p>
+                            <h3>New Arrival Rash Guard</h3>
+                            <p>Our newest rash guard, fully sublimated in black, red and gold. To order, DM us on Instagram or message us on WhatsApp.</p>
+                            <div class="product-actions">
+                                <a class="button button-primary" href="https://ig.me/m/guardcontrol" target="_blank" rel="noopener">Shop Now</a>
+                                <a class="button button-outline" href="https://wa.me/918073108199" target="_blank" rel="noopener">WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
 
                     <article class="product-card reveal">
                         <div class="product-image">
@@ -441,6 +459,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261021"></script>
+    <script src="script.js?v=20261022"></script>
 </body>
 </html>

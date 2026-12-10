@@ -315,6 +315,21 @@
         }
     }
 
+    /* ---------- Other in-page videos: play (muted, looping) while in view ---------- */
+    $$("video[data-inview]").forEach(function (v) {
+        var go = function () {
+            if (!v.getAttribute("src")) v.src = v.dataset.src;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { /* blocked: poster stays; tap to try again */ });
+        };
+        v.addEventListener("click", function () { if (v.paused) go(); else v.pause(); });
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+            }, { threshold: 0.4 }).observe(v);
+        }
+    });
+
     /* ---------- Reviews: tap-to-play videos in a scrollable row ---------- */
     var rvTrack = $("#reviewsTrack");
     if (rvTrack) {
